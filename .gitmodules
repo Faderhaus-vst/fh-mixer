@@ -1,0 +1,6 @@
+[submodule "libs/JUCE"]
+	path = libs/JUCE
+	url = https://github.com/juce-framework/JUCE.git
+[submodule "libs/FST"]
+	path = libs/FST
+	url = https://git.iem.at/zmoelnig/FST.git

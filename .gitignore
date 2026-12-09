@@ -1,0 +1,7 @@
+﻿build/
+build-test/
+.vs/
+*.user
+*.log
+snapshots/
+PbMixer.vst3.zip

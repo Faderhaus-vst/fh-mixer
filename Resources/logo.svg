@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- PB-Logo-Muster: dunkle Kachel, Symbol als Strich in der Plugin-Farbe (Strich 12, runde Enden).
+       PB Mixer: zwei Wellen (A und B) laufen zusammen und werden zu Stützpunkten "gebacken". -->
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#111111"/>
+  <rect x="4.5" y="4.5" width="247" height="247" rx="55.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <g fill="none" stroke="#ff5a36" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 92 C 76 62, 100 122, 128 128"/>
+    <path d="M52 164 C 76 194, 100 134, 128 128"/>
+    <path d="M128 128 L 144 128"/>
+    <path d="M164 100 L 164 156"/>
+    <path d="M186 100 L 186 156"/>
+    <path d="M208 100 L 208 156"/>
+  </g>
+</svg>
