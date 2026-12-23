@@ -36,7 +36,7 @@ PluginBrowser::PluginBrowser (PluginCatalog& c, const String& t, std::function<S
     };
     fileButton.onClick = [this]
     {
-        chooser = std::make_unique<FileChooser> (title, File(), catalog.canHostVst2() ? "*.vst3;*.dll" : "*.vst3");
+        chooser = std::make_unique<FileChooser> (title, File(), catalog.canHostVst2() ? (SystemStats::getOperatingSystemType() == SystemStats::Linux ? "*.vst3;*.so" : "*.vst3;*.dll") : "*.vst3");
         chooser->launchAsync (FileBrowserComponent::openMode | FileBrowserComponent::canSelectFiles | FileBrowserComponent::canSelectDirectories,
                               [this] (const FileChooser& fc)
                               {

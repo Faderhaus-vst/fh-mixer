@@ -23,7 +23,11 @@ PluginCatalog::PluginCatalog()
 File PluginCatalog::faderhausPluginList()
 {
     // die Faderhaus-App speichert ihren Scan unter %APPDATA%\PluginLauncher (der interne Name ist geblieben)
+   #if JUCE_LINUX
+    return File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("Faderhaus").getChildFile ("plugins.txt");
+   #else
     return File::getSpecialLocation (File::userApplicationDataDirectory).getChildFile ("PluginLauncher").getChildFile ("plugins.txt");
+   #endif
 }
 
 bool PluginCatalog::isSelf (const String& name)
@@ -73,7 +77,7 @@ void PluginCatalog::refresh()
             return;
 
         const bool isVst3 = f.hasFileExtension ("vst3");
-        const bool isVst2 = f.hasFileExtension ("dll");
+        const bool isVst2 = f.hasFileExtension (SystemStats::getOperatingSystemType() == SystemStats::Linux ? "so" : "dll");
         if (! isVst3 && ! (isVst2 && vst2))
             return;
 
@@ -99,8 +103,12 @@ void PluginCatalog::refresh()
                 add (f, true);
 
     // 2. Standard-VST3-Ordner (Bundles sind Ordner - nicht hineinsteigen)
+   #if JUCE_LINUX
+    const Array<File> roots { File::getSpecialLocation (File::userHomeDirectory).getChildFile (".vst3"), File ("/usr/lib/vst3"), File ("/usr/local/lib/vst3") };
+   #else
     const Array<File> roots { File (SystemStats::getEnvironmentVariable ("CommonProgramFiles", "C:\\Program Files\\Common Files")).getChildFile ("VST3"),
                               File::getSpecialLocation (File::windowsLocalAppData).getChildFile ("Programs").getChildFile ("Common").getChildFile ("VST3") };
+   #endif
 
     std::function<void (const File&, int)> walk = [&] (const File& dir, int depth)
     {
